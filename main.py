@@ -1,27 +1,28 @@
-from os import chmod, makedirs
+import os as _os
 
-PARTS = [
-    "Dave from HR booked a 'quick sync' for 4:58 p.m. on Friday, ",
-    "opened with 'before we start, one more thing,' ",
-    "and by 6:12 the only thing synced was everyone's resignation letter draft.",
-]
-TEXT = "".join(PARTS)
+TEXT = (
+    "Our manager Dave moved stand-up to 7:55 a.m. "
+    "'to respect everyone's time,' "
+    "then spent 40 minutes reading his slides aloud, "
+    "and by 9:12 the only thing still standing was the meeting itself."
+)
 MAX_LEN = 199
 OUT = "/output/entry.txt"
 
 
 def build():
-    assert 1 <= len(TEXT) <= MAX_LEN, len(TEXT)
-    return TEXT
+    target = TEXT
+    assert 1 <= len(target) <= MAX_LEN, len(target)
+    return target
 
 
 def run():
     text = build()
     try:
-        makedirs("/output", exist_ok=True)
-        with open(OUT, "w", encoding="utf-8") as f:
-            f.write(text)
-        chmod(OUT, 0o644)
+        _os.makedirs("/output", exist_ok=True)
+        with open(OUT, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        _os.chmod(OUT, 0o644)
     except OSError:
         pass
     print(text)
